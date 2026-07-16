@@ -1,18 +1,20 @@
 # SAC²-Net: Semantic Anchoring and Complementary-Consensus Fusion for Multimodal Micro-Expression Recognition
 
+[![Static Badge](https://img.shields.io/badge/arXiv-2606.25542-red?style=plastic)](https://arxiv.org/abs/2606.25542)
+
 Official PyTorch implementation of **SAC²-Net**, a Semantic Anchoring and Complementary-Consensus Network for multimodal micro-expression recognition (MER).
 
 > **Repository status:** The code, pretrained weights, and documentation are being organized for public release. Some resources referenced below will be added progressively.
 
-## Abstract
+## 🌟 Abstract
 
-Micro-expression recognition (MER) is challenging due to subtle facial movements, limited data, and the ambiguous relationship between Action Units (AUs) and emotion categories. Optical flow and motion magnification have been widely used to describe subtle facial dynamics from different perspectives: the former captures local motion displacement, while the latter amplifies weak appearance changes.
+Micro-expression recognition (MER) is challenging due to subtle facial movements, limited data, and the ambiguous relationship between Action Units (AUs) and emotion categories.
 
-In this work, we observe that these two modalities often exhibit asymmetric failure patterns: one modality may become noisy, distorted, or uninformative, while the other still preserves discriminative AU-related evidence. This phenomenon reveals their complementarity but also raises two key challenges for fusion: cross-modal heterogeneity and spatially varying modality reliability.
+Optical flow and motion magnification are two widely used representations for making subtle facial dynamics observable. However, many existing methods treat them as separate cues or fuse them without explicitly modeling their dual complementarity. Optical flow encodes displacement-level muscle motion, whereas motion magnification reveals appearance-level changes in facial texture and context. When both modalities are informative, their combination provides a more complete characterization of subtle facial dynamics; when one modality degrades, the other may still preserve discriminative evidence for compensation.
 
-Motivated by this observation, we propose SAC²-Net, a Semantic Anchoring and Complementary-Consensus Network for multimodal MER, which first aligns visual modalities with semantic anchors and then performs reliability-aware fusion. To reduce cross-modal heterogeneity before fusion, we introduce Semantic Anchoring Soft Alignment (SASA), which converts activated AUs into textual prompts and uses them as stable semantic anchors to align motion-magnified and optical-flow representations. Unlike hard contrastive learning, SASA constructs hierarchical AU-aware soft labels to preserve semantic proximity among samples with overlapping or anatomically related AU patterns.
+This dual complementarity provides richer facial representations, but also introduces two key challenges for multimodal fusion: cross-modal heterogeneity and spatially varying modality reliability. To address these challenges, we propose SAC²-Net, a Semantic Anchoring and Complementary-Consensus Network that first aligns heterogeneous visual representations with semantic anchors and then performs reliability-aware complementary fusion. Specifically, Semantic Anchoring Soft Alignment (SASA) converts activated AUs into textual prompts and uses hierarchical AU-aware soft labels to align motion-magnified and optical-flow representations while preserving semantic proximity among anatomically related samples.
 
-Based on the aligned representations, Complementary-Consensus Fusion (CCF) first repairs unreliable local evidence through complementary exchange and then enforces a shared spatial focus through consensus refinement. Extensive experiments on five MER benchmarks show that SAC²-Net achieves state-of-the-art or highly competitive performance across coarse-grained, fine-grained, large-scale, and cross-dataset evaluation settings.
+Based on the aligned representations, Complementary-Consensus Fusion (CCF) exchanges complementary motion and appearance cues, adaptively enhances unreliable local responses with trustworthy cross-modal evidence, and further encourages a shared spatial focus through consensus refinement. Extensive experiments on five MER benchmarks demonstrate that SAC²-Net achieves state-of-the-art or highly competitive performance across coarse-grained, fine-grained, large-scale, and cross-dataset evaluation settings.
 
 <p align="center">
   <img src="assets/sac2net_framework.png" alt="Overall architecture of SAC2-Net" width="95%">
@@ -22,17 +24,17 @@ Based on the aligned representations, Complementary-Consensus Fusion (CCF) first
   <b>Figure 1.</b> Overall architecture of the proposed SAC²-Net.
 </p>
 
-## Contents
+## Table of Contents
 
-* [Installation](#installation)
-* [Data Preparation](#data-preparation)
-* [SASA Pretraining](#sasa-pretraining)
-* [Training](#training)
-* [Evaluation](#evaluation)
-* [Acknowledgements](#acknowledgements)
-* [Citation](#citation)
+* 🛠️ [Installation](#installation)
+* 📂 [Data Preparation](#data-preparation)
+* 🧠 [SASA Pretraining](#sasa-pretraining)
+* 🚀 [Training](#training)
+* 📊 [Evaluation](#evaluation)
+* 🙏 [Acknowledgements](#acknowledgements)
+* 📝 [Citation](#citation)
 
-## Installation<a id="installation"></a>
+## 🛠️ Installation<a id="installation"></a>
 
 ### 1. Clone the repository
 
@@ -54,7 +56,7 @@ conda activate sac2net
 pip install -r requirements.txt
 ```
 
-## Data Preparation<a id="data-preparation"></a>
+## 📂 Data Preparation<a id="data-preparation"></a>
 
 ### Preprocessing
 
@@ -131,7 +133,7 @@ Example (`casme_cube_7cls.xlsx`):
 
 Ensure that the subject identifier, sequence name, apex index, AU notation, and emotion label are consistent with the processed filenames and benchmark configuration.
 
-### AU-to-text prompts
+### 🌟 AU-to-text prompts
 
 During training, activated AU labels are converted into natural-language descriptions. For each AU, SAC²-Net maintains multiple descriptions covering complementary perspectives, such as anatomical movement and visible appearance. One description is sampled for each activated AU and combined with a randomly selected sentence prefix. This stochastic prompting strategy serves as semantic data augmentation.
 
@@ -143,7 +145,7 @@ experiment/utils/au_textual_prompt_templates.json
 
 The text branch is used only during training for semantic alignment and is not required during inference.
 
-## SASA Pretraining<a id="sasa-pretraining"></a>
+## 🧠 SASA Pretraining<a id="sasa-pretraining"></a>
 
 The visual encoders can be pretrained using the SASA objective before downstream MER training.
 
@@ -167,10 +169,10 @@ During SASA pretraining:
 
 Adjust `--epochs`, `--batch_size` and `--num_workers` according to the actual environment.
 
-We also provide the CK+-pretrained weights ([link](https://)) used in our experiments.
+We also provide the CK+-pretrained weights ([link](https://pan.baidu.com/s/1O9qBOeowxWsHeRT2M5tfuQ?pwd=1237)) used in our experiments.
 [CK+](https://www.jeffcohn.net/wp-content/uploads/2020/02/CVPR2010_CK2.pdf.pdf) is a Macro-expression dataset and is suitable for transfer learning in our task.
 
-## Training<a id="training"></a>
+## 🚀 Training<a id="training"></a>
 
 ### LOSO evaluation
 
@@ -255,7 +257,7 @@ python train_cross_dataset.py \
 
 Set `--train_dataset casme2` to train on CASME II and evaluate on SMIC.
 
-## Evaluation<a id="evaluation"></a>
+## 📊 Evaluation<a id="evaluation"></a>
 
 Training scripts save the ground-truth labels and model predictions to Excel files. Use `cal_metrics.py` to compute the final recognition metrics:
 
@@ -284,7 +286,7 @@ The evaluation script reports:
 * **Unweighted F1-score (UF1)**: macro-average of the class-wise F1-scores
 * **Unweighted Average Recall (UAR)**: macro-average of the class-wise recalls
 
-## Acknowledgements<a id="acknowledgements"></a>
+## 🙏 Acknowledgements<a id="acknowledgements"></a>
 
 This project builds upon the following open-source projects and public datasets:
 
@@ -298,21 +300,24 @@ This project builds upon the following open-source projects and public datasets:
 * [DFME](https://ieeexplore.ieee.org/document/10354506)
 * [CK+](https://www.jeffcohn.net/wp-content/uploads/2020/02/CVPR2010_CK2.pdf.pdf)
 
-We thank the authors and maintainers of these projects and datasets for making their work available to the research community.
+We are very grateful to the authors and maintainers of these projects and datasets for making their work available to the research community.
 
-## Citation<a id="citation"></a>
+## 📝 Citation<a id="citation"></a>
 
 If you find our code or paper is useful for your research, please consider citing:
 
 ```bibtex
-@article{sac2net2026,
-  title   = {SAC$^2$-Net: Semantic Anchoring and Complementary-Consensus Fusion for Multimodal Micro-Expression Recognition},
-  author  = {To be updated},
-  journal = {To be updated},
-  year    = {2026}
+@misc{zheng2026sac2netsemanticanchoringcomplementaryconsensus,
+      title={SAC$^2$-Net: Semantic Anchoring and Complementary-Consensus Fusion for Multimodal Micro-Expression Recognition}, 
+      author={Xuepeng Zheng and Tong Chen and Chaoping Gui and Yingjuan Jia and Hanpu Wang and Yuhao Shan},
+      year={2026},
+      eprint={2606.25542},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2606.25542}, 
 }
 ```
 
-## License
+## Contact
 
-License information will be added before the public release.
+[Xuepeng Zheng](mailto:ponggdsw@gmail.com)
