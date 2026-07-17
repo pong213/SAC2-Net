@@ -1,6 +1,8 @@
 # SAC²-Net: Semantic Anchoring and Complementary-Consensus Fusion for Multimodal Micro-Expression Recognition
 
-[![Static Badge](https://img.shields.io/badge/arXiv-2606.25542-red?style=plastic)](https://arxiv.org/abs/2606.25542)
+[![Static Badge](https://img.shields.io/badge/arXiv-2606.25542-red?style=plastic&logo=arxiv&logoColor=red&logoSize=auto)](https://arxiv.org/abs/2606.25542)
+
+
 
 Official PyTorch implementation of **SAC²-Net**, a Semantic Anchoring and Complementary-Consensus Network for multimodal micro-expression recognition (MER).
 
